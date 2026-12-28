@@ -51,7 +51,7 @@ export function securityHeaders() {
     contentSecurityPolicy: !isProduction ? false : {
       directives: {
         defaultSrc: ["'self'"],
-        scriptSrc: ["'self'", "https://maps.googleapis.com", "https://replit.com", "https://cloud.umami.is", "https://kipergil.github.io", ...(clerkHost ? [`https://${clerkHost}`] : [])],
+        scriptSrc: ["'self'", "https://maps.googleapis.com", "https://replit.com", "https://umami-kips-u25134.vm.elestio.app", "https://kipergil.github.io", ...(clerkHost ? [`https://${clerkHost}`] : [])],
         // 'unsafe-inline' is required here: Tailwind/shadcn components and
         // this app's own chart component (client/src/components/ui/chart.tsx)
         // inject inline <style> tags; Google Maps does the same internally.
@@ -75,7 +75,7 @@ export function securityHeaders() {
         connectSrc: [
           "'self'",
           "https://maps.googleapis.com",
-          "https://cloud.umami.is",
+          "https://umami-kips-u25134.vm.elestio.app",
           "https://directus-kips-u25134.vm.elestio.app",
           ...(clerkHost ? [`https://${clerkHost}`] : []),
         ],
