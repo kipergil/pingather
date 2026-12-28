@@ -45,9 +45,9 @@
     <!-- Umami: page views only, no cookies and nothing to configure at
          runtime. data-domains keeps preview deployments and localhost out of
          the stats, so only the live site reports. Also needs
-         https://cloud.umami.is in the CSP's script-src/connect-src — see
+         https://umami-kips-u25134.vm.elestio.app in the CSP's script-src/connect-src — see
          server/lib/security.ts, which serves /map/* and /p/*. -->
-    <script defer src="https://cloud.umami.is/script.js" data-website-id="faf1d8cd-6639-4480-9e2d-476b8a1acaf7" data-domains="www.pingather.com,pingather.com"></script>
+    <script async src="https://umami-kips-u25134.vm.elestio.app/script.js" data-website-id="5a029aab-962c-48d2-88dc-b06aa1527390" data-domains="www.pingather.com,pingather.com"></script>
 
     <!-- Shared feedback widget, loaded from its own origin — not vendored
          here. data-position="left" because the button defaults to the
