@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Heart } from "lucide-react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
+import { track } from "@/lib/analytics";
 import { useAuth } from "@/contexts/AuthContext";
 
 interface LikeButtonProps {
@@ -31,6 +32,7 @@ export function LikeButton({ mapId, liked, likeCount, invalidateKeys = [], class
       return response.json() as Promise<{ liked: boolean; likeCount: number }>;
     },
     onSuccess: (result) => {
+      track(result.liked ? "like" : "unlike");
       setOptimistic({ liked: result.liked, count: result.likeCount });
       invalidateKeys.forEach((key) => queryClient.invalidateQueries({ queryKey: [key] }));
     },

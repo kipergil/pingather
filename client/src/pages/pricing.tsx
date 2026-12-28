@@ -8,6 +8,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/contexts/AuthContext";
 import { apiRequest } from "@/lib/queryClient";
+import { isReload, track } from "@/lib/analytics";
 import { getPricingTiers } from "@shared/pricing";
 import { APP_NAME } from "@/lib/branding";
 import { SupportBox } from "@/components/support-box";
@@ -23,6 +24,7 @@ export default function Pricing() {
   useEffect(() => {
     const params = new URLSearchParams(search);
     const checkout = params.get("checkout");
+    if (checkout && !isReload()) track(checkout === "success" ? "purchase" : "checkout_cancel");
     if (checkout === "success") {
       toast({ title: "You're subscribed!", description: "Your plan will update shortly.", variant: "success" });
     } else if (checkout === "cancelled") {
@@ -32,6 +34,7 @@ export default function Pricing() {
 
   const checkoutMutation = useMutation({
     mutationFn: async (tier: "basic" | "premium") => {
+      track("checkout_start", { plan: tier });
       const response = await apiRequest("POST", "/api/billing/checkout", { tier });
       return response.json() as Promise<{ url: string }>;
     },

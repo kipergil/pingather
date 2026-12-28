@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest, apiUpload } from "@/lib/queryClient";
+import { track } from "@/lib/analytics";
 import { isUpgradeableError, upgradeToastAction } from "@/lib/upgradeToast";
 import { useAuth } from "@/contexts/AuthContext";
 import { Compass, Copy, ExternalLink, ImageIcon, Loader2, Lock, MapPinned, MessageSquareText, Plus, Save, Upload, Users } from "lucide-react";
@@ -153,6 +154,7 @@ export function CreateMapForm({ onCreated, mapId, initialValues, itemType }: Cre
         itemType,
       };
       const response = await apiRequest("POST", "/api/maps", mapData);
+      track("map_create", { type: itemType ?? "unknown" });
       return response.json();
     },
     onSuccess: (data) => {

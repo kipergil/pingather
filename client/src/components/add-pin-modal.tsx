@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest, apiUpload } from "@/lib/queryClient";
+import { track } from "@/lib/analytics";
 import { isUpgradeableError, upgradeToastAction } from "@/lib/upgradeToast";
 import { useAuth } from "@/contexts/AuthContext";
 import { PlacesSearch } from "./places-search";
@@ -249,6 +250,7 @@ export function AddPinModal({ isOpen, onClose, mapCollection, selectedLocation: 
       return response.json();
     },
     onSuccess: () => {
+      track("pin_add", { type: "place" });
       toast({
         title: "Pin added",
         description: "It's live on the map now.",
