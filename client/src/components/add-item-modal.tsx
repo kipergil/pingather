@@ -13,6 +13,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest, apiUpload } from "@/lib/queryClient";
+import { track } from "@/lib/analytics";
 import { isUpgradeableError, upgradeToastAction } from "@/lib/upgradeToast";
 import { useAuth } from "@/contexts/AuthContext";
 import { ImageIcon, Link2, Loader2, Sparkles, X } from "lucide-react";
@@ -169,6 +170,7 @@ export function AddItemModal({
       return response.json();
     },
     onSuccess: () => {
+      track("pin_add", { type: isLink ? "link" : "rec" });
       toast({
         title: isLink ? "Link added" : "Recommendation added",
         description: `Your ${isLink ? "link" : "recommendation"} is now live in this collection.`,

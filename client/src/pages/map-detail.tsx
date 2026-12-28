@@ -18,6 +18,7 @@ import { AuthModal } from "@/components/auth-modal";
 import { useDirectusAdminUrl } from "@/lib/directusAdmin";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
+import { track } from "@/lib/analytics";
 import { isUpgradeableError, upgradeToastAction } from "@/lib/upgradeToast";
 import { downloadPinsCsv } from "@/lib/csv-export";
 import { countDistinctContributors } from "@/lib/map-utils";
@@ -164,6 +165,7 @@ export default function MapDetail({ params }: MapDetailProps) {
       return response.json() as Promise<{ shareUrl: string }>;
     },
     onSuccess: (clonedMap) => {
+      track("map_copy");
       queryClient.invalidateQueries({ queryKey: ["/api/maps"] });
       toast({ title: "Copied", description: "It's in your own collections now, ready to edit.", variant: "success" });
       setLocation(`/map/${clonedMap.shareUrl}`);

@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/contexts/AuthContext";
 import { apiRequest } from "@/lib/queryClient";
+import { track } from "@/lib/analytics";
 import { AuthModal } from "@/components/auth-modal";
 import { AlertCircle, Loader2, LogIn, MapPinned, Shield, Lock } from "lucide-react";
 
@@ -45,6 +46,7 @@ export default function AcceptInvitation({ params }: AcceptInvitationProps) {
       return response.json() as Promise<{ message: string; mapShareUrl?: string }>;
     },
     onSuccess: (data) => {
+      track("invite_accept");
       queryClient.invalidateQueries({ queryKey: ["/api/maps"] });
       toast({ title: "You're in!", description: `You've joined "${invitation?.mapName}".`, variant: "success" });
       setLocation(data.mapShareUrl ? `/map/${data.mapShareUrl}` : "/");

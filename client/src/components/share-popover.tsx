@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Separator } from "@/components/ui/separator";
 import { useToast } from "@/hooks/use-toast";
+import { track } from "@/lib/analytics";
 import { generateShareImage } from "@/lib/share-image";
 import { downloadBlob, openLinkIntent, shareImageNatively } from "@/lib/share-actions";
 import { APP_NAME, APP_SLUG } from "@/lib/branding";
@@ -45,6 +46,7 @@ export function SharePopover({ mapId, shareUrl, mapName, ownerName, pinCount, is
     try {
       await navigator.clipboard.writeText(fullShareUrl);
       setCopied(true);
+      track("share", { method: "copy" });
       toast({ title: "Link copied", variant: "success" });
       setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -61,6 +63,7 @@ export function SharePopover({ mapId, shareUrl, mapName, ownerName, pinCount, is
 
   const shareWithImage = async (platform: "instagram" | "twitter" | "whatsapp" | "facebook") => {
     setPendingPlatform(platform);
+    track("share", { method: platform });
     try {
       const blob = await generateShareImage({ mapId, mapName, ownerName, pinCount });
       const file = new File([blob], `${APP_SLUG}-map.png`, { type: "image/png" });

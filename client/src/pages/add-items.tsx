@@ -10,6 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/contexts/AuthContext";
 import { apiRequest, apiUpload } from "@/lib/queryClient";
+import { track } from "@/lib/analytics";
 import { isUpgradeableError, upgradeToastAction } from "@/lib/upgradeToast";
 import { useUsage } from "@/hooks/useUsage";
 import { UsageMeter } from "@/components/usage-meter";
@@ -375,6 +376,7 @@ export default function AddItems({ params }: AddItemsProps) {
       return response.json() as Promise<ExtractResponse>;
     },
     onSuccess: (data) => {
+      track("ai_suggest", { from: "text" });
       queryClient.setQueryData(["/api/usage"], (old: any) => (old ? { ...old, aiSuggestions: data.usage } : old));
       startStaging(seedsFromResponse(data));
     },
@@ -391,6 +393,7 @@ export default function AddItems({ params }: AddItemsProps) {
       return response.json() as Promise<ExtractResponse>;
     },
     onSuccess: (data) => {
+      track("ai_suggest", { from: "image" });
       queryClient.setQueryData(["/api/usage"], (old: any) => (old ? { ...old, aiSuggestions: data.usage } : old));
       setImages([]);
       setImagePrompt("");
@@ -521,6 +524,7 @@ export default function AddItems({ params }: AddItemsProps) {
       const createdCount = result.created.length;
       const updatedCount = result.updated.length;
       const skippedCount = result.skippedDueToLimit ?? 0;
+      track("pins_import", { added: createdCount, updated: updatedCount, skipped: skippedCount });
       const parts = [];
       if (createdCount > 0) parts.push(`${createdCount} ${createdCount === 1 ? noun.one : noun.many} added`);
       if (updatedCount > 0) {

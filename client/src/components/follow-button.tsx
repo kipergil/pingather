@@ -3,6 +3,7 @@ import { UserPlus, UserCheck } from "lucide-react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { apiRequest } from "@/lib/queryClient";
+import { track } from "@/lib/analytics";
 import { useAuth } from "@/contexts/AuthContext";
 
 interface FollowButtonProps {
@@ -31,6 +32,7 @@ export function FollowButton({ username, following, invalidateKeys = [] }: Follo
       return response.json() as Promise<{ following: boolean; followerCount: number }>;
     },
     onSuccess: (result) => {
+      track(result.following ? "follow" : "unfollow");
       setOptimistic(result.following);
       invalidateKeys.forEach((key) => queryClient.invalidateQueries({ queryKey: [key] }));
     },
