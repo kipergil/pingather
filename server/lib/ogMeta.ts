@@ -43,5 +43,13 @@ export function injectPageMeta(html: string, meta: PageMeta): string {
     );
   }
 
+  // One canonical address per map page, so Google does not treat the
+  // shared HTML shell's pages as duplicates of each other.
+  if (/<link rel="canonical" href="[^"]*">/.test(result)) {
+    result = result.replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${url}">`);
+  } else {
+    result = result.replace("</head>", `  <link rel="canonical" href="${url}">\n  </head>`);
+  }
+
   return result;
 }

@@ -215,7 +215,7 @@ export async function registerRoutes(app: Express): Promise<void> {
           html = injectPageMeta(html, {
             title: `${map.name} - ${APP_NAME}`,
             description,
-            url: `${baseUrl}${req.originalUrl}`,
+            url: `${baseUrl}${req.path}`,
           });
         }
       }
