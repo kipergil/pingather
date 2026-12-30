@@ -15,6 +15,9 @@ import { apiRateLimiter, securityHeaders } from "./lib/security.js";
  */
 export async function createApp(): Promise<Express> {
   const app = express();
+  // Vercel terminates HTTPS in front of this function: trust its X-Forwarded-Proto so
+  // req.protocol is "https" and robots.txt, sitemap.xml and og:url use https URLs.
+  app.set("trust proxy", true);
 
   app.use(securityHeaders());
 
