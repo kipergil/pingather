@@ -2,12 +2,43 @@
   "framework": null,
   "buildCommand": "npm run build:vercel",
   "outputDirectory": "dist/public",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "pintogather.vercel.app"
+        }
+      ],
+      "destination": "https://www.pingather.com/:path*",
+      "permanent": true
+    }
+  ],
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api" },
-    { "source": "/map/:shareUrl", "destination": "/api" },
-    { "source": "/p/:shareUrl", "destination": "/api" },
-    { "source": "/robots.txt", "destination": "/api" },
-    { "source": "/sitemap.xml", "destination": "/api" },
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/api/(.*)",
+      "destination": "/api"
+    },
+    {
+      "source": "/map/:shareUrl",
+      "destination": "/api"
+    },
+    {
+      "source": "/p/:shareUrl",
+      "destination": "/api"
+    },
+    {
+      "source": "/robots.txt",
+      "destination": "/api"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
   ]
 }
