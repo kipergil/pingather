@@ -4,6 +4,17 @@
   "outputDirectory": "dist/public",
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "pintogather.vercel.app"
+        }
+      ],
+      "destination": "https://www.pingather.com/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
